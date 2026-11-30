@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
     '<div class="pd wrap-d"><div class="gal"><div class="track" tabindex="0" aria-label="Photo"><div class="sl ctn"><img src="' + RD.src(x, 1000) + '" alt="' + esc(x.name) + '" fetchpriority="high"></div></div></div>' +
     '<div class="buy" id="buy"><h1 class="long">' + esc(x.name) + '</h1>' +
     '<div class="pr"><b>' + RD.fmt(x.price) + '</b><span>Includes GST</span></div>' +
-    '<p class="ap">or 4 payments of ' + RD.money(Math.round(x.price / 4 * 100) / 100) + ' with Afterpay</p>' +
+    '<p class="ap">or 4 payments of ' + RD.money(Math.round(x.price / 4 * 100) / 100) + ' with Afterpay</p>' + RD.rating() +
     '<div class="facts"><p>' + RD.icon('truck') + '<span>' + esc(sh.range) + '</span></p><p>' + RD.icon('pin') + '<span>Or pick it up from Yarraville</span></p></div>' +
     '<button class="btn add" type="button" id="add"><span>Add to cart</span><span class="dot" aria-hidden="true">·</span><span>' + RD.fmt(x.price) + '</span></button>' +
     '<section class="blk" aria-labelledby="ks-h"><h2 id="ks-h">Key specs</h2><dl class="key">' + key.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></section>' +
@@ -66,7 +66,9 @@ document.addEventListener('DOMContentLoaded', function () {
     '<div class="more wrap-d">' +
     (more.length ? '<section class="blk wide setup" aria-labelledby="mo-h"><div class="sec-h" style="margin:0"><h2 class="h2" id="mo-h" style="font-size:22px">More ' + cat[1].toLowerCase() + '</h2><a class="link" href="gear.html?cat=' + cat[2] + '">View all</a></div><div class="row">' + more.map(function (g) { return RD.tile(g); }).join('') + '</div></section>' : '') +
     '<section class="blk wide" aria-labelledby="pc-h"><div class="sec-h" style="margin:0"><h2 class="h2" id="pc-h" style="font-size:22px">Pairs with a Radium PC</h2><a class="link" href="gaming-pcs.html">Gaming PCs</a></div><div class="row" style="margin-top:16px">' + pcs.map(function (p) { return RD.tile(p); }).join('') + '</div></section>' +
+    (function () { var sn = RD.seenList(x.id); return sn.length ? '<section class="blk wide" aria-labelledby="rc-h"><h2 class="h2" id="rc-h" style="font-size:22px">Recently viewed</h2><div class="row" style="margin-top:16px">' + sn.map(function (y) { return RD.tile(y, { mini: 1 }); }).join('') + '</div></section>' : ''; })() +
     '</div>';
+  RD.seen(x.id);
   box.innerHTML = h;
   var dock = $('#dock');
   dock.innerHTML = '<div class="di"><span class="nm">' + esc(x.short) + '</span><b>' + RD.fmt(x.price) + '</b><span class="l">' + esc(sh.short) + '</span></div><button class="btn" type="button" data-add>Add to cart</button>';

@@ -139,6 +139,8 @@
     <div class="grid" id="grid"></div>
   </section>
 
+  <section class="sec wrap rvh-home" aria-labelledby="rvh" id="reviews"></section>
+
   <section class="sec wrap" aria-labelledby="rt">
     <div class="sec-h"><h2 class="h2" id="rt">Ready to ship</h2><a class="link" href="gaming-pcs.html?ship=rts">View all</a></div>
     <div class="rts" id="rts"></div>
@@ -166,8 +168,10 @@
     </div>
   </section>
 
+  <section class="sec wrap" aria-labelledby="why"><h2 class="sr" id="why">Why buy from Radium</h2><div id="trust"></div></section>
+
   <div class="sec wrap two">
-    <div class="visit"><h2 class="h3">Visit the workshop</h2><p>207 Hyde St, Yarraville. Mon to Fri, 9:30 am to 5:30 pm.</p><a class="link" href="contact.html">Contact</a></div>
+    <div class="visit"><h2 class="h3">Visit the workshop</h2><p>207 Hyde St, Yarraville. Mon to Fri, 9:30 am to 5:30 pm.</p><a class="link" href="about.html">About the workshop</a></div>
     <section aria-labelledby="rd" class="reads-s">
       <h2 class="h3" id="rd" style="margin-bottom:16px">Before you buy</h2>
       <div class="reads">
@@ -199,6 +203,8 @@ document.addEventListener('DOMContentLoaded', function () {
   RD.$('#grid').innerHTML = picks.map(function (p, i) { return RD.tile(p).replace('class="tile"', 'class="tile' + (i > 3 ? ' dt' : '') + '"'); }).join('');
   RD.$('#rts').innerHTML = RD.gaming.filter(function (p) { return p.ship === 'rts'; }).map(function (p) { return co(p); }).join('');
   RD.$('#gear').innerHTML = ['msi-mag-255f-x24', 'keychron-k10-ultra', 'mchose-l7-ultra', 'mchose-v9-pro', 'nuphy-node75', 'wlmouse-beast-x-v2'].map(function (id) { return RD.tile(it(id), { mini: 1 }); }).join('');
+  RD.$('#reviews').innerHTML = RD.reviews('<h2 class="h2" id="rvh" style="margin-bottom:12px">What buyers say</h2>');
+  RD.$('#trust').innerHTML = RD.trust('wide');
   RD.$('#uses').innerHTML = ['office', 'cad', 'ai', 'video'].map(function (k) {
     var from = Math.min.apply(null, RD.workstations.filter(function (p) { return p.use === k; }).map(function (p) { return p.price; }));
     return '<li><a href="workstations.html#' + k + '">' + esc(RD.D.uses[k].name) + '<span>From ' + RD.fmt(from) + '</span></a></li>';

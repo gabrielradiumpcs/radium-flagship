@@ -189,7 +189,9 @@ window.RD_DATA = (function () {
     cool: [{ v: 'stock', label: 'Included cooler', add: 0 }, { v: 'air', label: 'Radium Air', add: 40 }, { v: 'liquid', label: 'Radium Liquid 240', add: 60 }],
     sto: [{ v: 1, label: '1 TB', add: 0 }, { v: 2, label: '2 TB', add: 200 }, { v: 4, label: '4 TB', add: 600 }],
     win: [{ v: 'none', label: 'Not included', add: 0 }, { v: 'home', label: 'Windows 11 Home', add: 179 }, { v: 'pro', label: 'Windows 11 Pro', add: 249 }],
-    war: [{ v: 3, label: '3 years', add: 0 }, { v: 4, label: '4 years', add: 149 }, { v: 5, label: '5 years', add: 249 }]
+    war: [{ v: 3, label: '3 years', add: 0 }, { v: 4, label: '4 years', add: 149 }, { v: 5, label: '5 years', add: 249 }],
+    // second drive: the live builder's secondary-drive prices, rounded to whole dollars
+    sto2: [{ v: 0, label: 'None', add: 0 }, { v: 1, label: '1 TB', add: 238 }, { v: 2, label: '2 TB', add: 527 }]
   };
   function memOpts(p) {
     if (p.ram >= 32) return [{ v: 32, label: '32 GB', add: 0 }, { v: 64, label: '64 GB', add: 390 }];
@@ -234,5 +236,16 @@ window.RD_DATA = (function () {
     link: 'deals.html'
   };
 
-  return { stills: S, products: P, gear: G, gearCats: GC, shop: SHOP, games: games, uses: uses, up: up, memOpts: memOpts, themes: themes, grills: grills, grillImg: grillImg, cdn: CDN, campaign: campaign };
+  // Google reviews of Radium PCs (Business Profile, public view, read 30 Nov 2026: research/look-r5-reviews.json).
+  // Short excerpts of the only four quotable reviews, word for word. Never add or pad.
+  var google = { rating: 4.6, count: 441, read: 'Nov 2026',
+    url: 'https://www.google.com/maps/place/Radium+PCs/@-37.818716,144.8966197,17z/data=!4m8!3m7!1s0x6ad6679690d33de3:0x90d2e34e6b9064b7!8m2!3d-37.818716!4d144.8966197!9m1!1b1!16s%2Fg%2F11qwyyqnnv',
+    reviews: [
+      { name: 'Matt D', stars: 5, month: 'Oct 2026', text: 'Received my custom Prism (white) build yesterday and am ecstatic with it! It only took two weeks to arrive from ordering and came cheaper than any competitor.' },
+      { name: 'Andy L', stars: 5, month: 'Jul 2026', text: 'The build quality is fantastic as well. Quality inside and out. The cable management is something to behold.' },
+      { name: 'Ashlock S', stars: 4, month: 'Nov 2026', text: 'I got a custom built Omen about a week ago and so far I am absolutely blown away by the value and performance of it. The process to buy the PC itself was easy and straightforward.' },
+      { name: 'Sharpy', stars: 5, month: 'Sep 2026', text: 'First PC from Radium. Could highly recommend them to anyone. Has a great build runs any game perfectly.' }
+    ] };
+
+  return { google: google, stills: S, products: P, gear: G, gearCats: GC, shop: SHOP, games: games, uses: uses, up: up, memOpts: memOpts, themes: themes, grills: grills, grillImg: grillImg, cdn: CDN, campaign: campaign };
 })();

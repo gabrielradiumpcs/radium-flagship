@@ -60,6 +60,8 @@
 .stp .allb{margin-top:8px;margin-left:-6px;font-size:16px}
 .stp .nxt{width:100%;margin-top:16px}
 .help{margin:28px 0 0;font-size:16px;color:var(--ink2)}
+.talkw{margin-top:16px}
+.bside .grt{margin-top:2px}
 .parts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .parts .pl{grid-column:1/-1;font-size:14px;color:var(--ink2)}
 .parts .pn{font-size:16px;line-height:1.35}

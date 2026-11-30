@@ -46,11 +46,13 @@ document.addEventListener('DOMContentLoaded', function () {
   h += '<div class="buy" id="buy"><h1>' + esc(p.name) + '</h1>' +
     (ws ? '<p class="kind">Workstation</p>' : '') +
     '<div class="pr"><b data-total></b><span>Includes GST</span></div>' +
-    '<p class="ap" data-paylater></p>' +
+    '<p class="ap" data-paylater></p>' + RD.rating() +
     '<div class="facts"><p>' + RD.icon('truck') + '<span data-ship></span></p>' +
     (ws ? '' : '<p data-sale>' + RD.icon('check') + '<span>' + esc(D.campaign.short) + ' with this PC</span></p>') + '</div>' +
     '<button class="btn add" type="button" id="add"><span>' + (editId ? 'Update cart' : 'Add to cart') + '</span><span class="dot" aria-hidden="true">·</span><span data-total></span></button>' +
-    (ws ? '<a class="btn ghost qbtn" href="workstations.html?build=' + p.id + '&qty=3#quote">Quote 3 or more</a>' : '');
+    (ws ? '<a class="btn ghost qbtn" href="workstations.html?build=' + p.id + '&qty=3#quote">Quote 3 or more</a>' : '') +
+    '<section class="blk" aria-labelledby="ip-h"><h2 id="ip-h">What’s in the price</h2>' + RD.trust() + '</section>' +
+    '<div class="blk">' + RD.talk() + '</div>';
 
   /* key specs */
   h += '<section class="blk" aria-labelledby="ks-h"><h2 id="ks-h">Key specs</h2><dl class="key" data-key></dl></section>';
@@ -96,20 +98,30 @@ document.addEventListener('DOMContentLoaded', function () {
   h += '<section class="blk wide setup" aria-labelledby="su-h"><div class="sec-h" style="margin:0"><h2 class="h2" id="su-h" style="font-size:22px">Complete your setup</h2><a class="link" href="gear.html">All gear</a></div><div class="row">' + setup.map(function (x) {
     return '<div class="gs">' + RD.tile(x) + '<button class="btn ghost" type="button" data-quick="' + x.id + '">' + RD.icon('plus') + 'Add</button></div>';
   }).join('') + '</div></section>';
-  h += '<section class="blk" aria-labelledby="ip-h"><h2 id="ip-h">What’s in the price</h2><ul class="list ticks">' +
-    ['3-year warranty, parts and labour', 'Lifetime tech support', 'Built and tested in Yarraville', 'Free standard shipping', 'GST included', 'Pick-up from Yarraville at checkout'].map(function (t) { return '<li>' + RD.icon('check') + t + '</li>'; }).join('') + '</ul></section>';
+  /* make it a set: this PC + a monitor for its screen + keyboard + mouse, priced as the plain sum */
+  var set = [RD.item(hi ? 'msi-mag-275qf-e20' : 'msi-mag-255f-x24'), RD.item('mchose-ace-68-v2'), RD.item('mchose-a5-v3')];
+  h += '<section class="blk wide mset" aria-labelledby="ms-h"><h2 id="ms-h">Make it a set</h2><div class="msr"><span class="w"><img src="' + (RD.src(p, 300) || 'img/' + p.img.f) + '" alt="" loading="lazy"></span>' +
+    set.map(function (x) { return '<span class="pl" aria-hidden="true">+</span><a class="w ctn" href="' + RD.url(x) + '" aria-label="' + esc(x.short) + '">' + RD.pic(x, { w: 300, alt: '' }) + '</a>'; }).join('') + '</div>' +
+    '<p class="msn">' + esc(p.name) + ', ' + set.map(function (x) { return esc(x.short); }).join(', ') + '</p>' +
+    '<div class="msb"><b data-settotal></b><button class="btn" type="button" id="addset">Add the set</button></div></section>';
   h += '<section class="blk" aria-labelledby="sp-h"><h2 id="sp-h">Specs</h2><dl class="spec" data-specs></dl></section>';
+  h += '<section class="blk" aria-labelledby="fq-h"><h2 id="fq-h">Questions</h2><div class="accs">' + [
+    ['When will it ship?', (p.ship === 'rts' ? 'Ready to ship: usually out the next business day (12 pm Melbourne cut-off).' : 'Usually in 5 to 8 business days.') + ' Free standard shipping on PCs over $1,000.'],
+    ['What warranty do I get?', '3 years, parts and labour, return-to-base, and Radium pays shipping both ways. Extend to 4 years for $149 or 5 years for $249 under Upgrades. Lifetime tech support.'],
+    ['What if it arrives damaged?', 'Contact us and we’ll sort it. Call 1300 935 884 or email sales@radiumpcs.com.au.'],
+    ['Can I pick it up?', 'Yes, from 207 Hyde St, Yarraville, Mon to Fri, 9:30 am to 5:30 pm. Order online first, then choose pick-up in the cart.']
+  ].map(function (q) { return '<details class="acc big"><summary><span class="al">' + q[0] + '</span><span class="av"></span>' + RD.icon('chev') + '</summary><p>' + q[1] + '</p></details>'; }).join('') + '</div></section>';
+  h += '<section class="blk wide rvb" aria-labelledby="rv-h">' + RD.reviews('<h2 id="rv-h">Reviews</h2><p class="sub">Reviews for this PC are coming. Here’s what buyers say about Radium.</p>') + '</section>';
   var fam = (ws ? RD.workstations : RD.gaming).slice().sort(function (a, b) { return a.price - b.price || (a.id < b.id ? -1 : 1); });
   var at = fam.indexOf(p), trio = [fam[at - 1], p, fam[at + 1]].filter(Boolean);
-  h += '<section class="blk wide cmp" aria-labelledby="cmp-h"><h2 id="cmp-h">Step up or down</h2><div class="row" style="margin-top:16px">' + trio.map(function (q) {
+  h += '<section class="blk wide cmp" aria-labelledby="cmp-h"><div class="sec-h" style="margin:0"><h2 id="cmp-h">Step up or down</h2><a class="link" href="compare.html?ids=' + trio.map(function (q) { return q.id; }).join(',') + '">Compare</a></div><div class="row" style="margin-top:16px">' + trio.map(function (q) {
     var t = RD.tile(q, { res: res });
     if (q === p) t = t.replace('class="tile"', 'class="tile me" aria-current="page"').replace('</a>', '<span class="now">This PC</span></a>');
     return t;
   }).join('') + '</div></section>';
-  h += '<section class="blk wide" aria-label="Delivery and warranty"><div class="accs">' +
-    '<details class="acc big"><summary><span class="al">Delivery and pick-up</span><span class="av"></span>' + RD.icon('chev') + '</summary><p>' + (p.ship === 'rts' ? 'Ready to ship: usually out the next business day (12 pm Melbourne cut-off).' : 'Usually ships in 5 to 8 business days.') + ' Free standard shipping on PCs over $1,000. Or pick it up from 207 Hyde St, Yarraville, Mon to Fri, 9:30 am to 5:30 pm.</p></details>' +
-    '<details class="acc big"><summary><span class="al">Warranty and support</span><span class="av"></span>' + RD.icon('chev') + '</summary><p>3 years, parts and labour, return-to-base, and Radium pays shipping both ways. Extend to 4 years for $149 or 5 years for $249 under Upgrades. Lifetime tech support.</p></details>' +
-    '</div></section>';
+  var seen = RD.seenList(p.id);
+  if (seen.length) h += '<section class="blk wide" aria-labelledby="rc-h"><h2 id="rc-h">Recently viewed</h2><div class="row" style="margin-top:16px">' + seen.map(function (x) { return RD.tile(x, { mini: 1 }); }).join('') + '</div></section>';
+  RD.seen(p.id);
   h += '</div>';
   box.innerHTML = h;
 
@@ -122,6 +134,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function render() {
     var pr = RD.price(p, sel), sh = RD.ship(p);
     $$('[data-total]').forEach(function (e) { e.textContent = RD.fmt(pr.total); });
+    $('[data-settotal]').textContent = RD.fmt(pr.total + set.reduce(function (s, x) { return s + x.price; }, 0)) + ' for the set';
     $('[data-paylater]').textContent = 'or 4 payments of ' + RD.money(Math.round(pr.total / 4 * 100) / 100) + ' with Afterpay';
     $('[data-ship]').textContent = sh.range;
     $('[data-shipshort]').textContent = sh.short;
@@ -152,6 +165,7 @@ document.addEventListener('DOMContentLoaded', function () {
       $('[data-fps]').innerHTML = D.games.map(function (gm) { return '<div><b>' + p.fps[gm.k][RD.resIdx[res]] + '</b><span>' + gm.name + '</span></div>'; }).join('');
     }
     var rows = [['Graphics', p.gpu], ['Processor', p.cpu], ['Memory', opt('mem').label + ' ' + p.ramType], ['Storage', opt('sto').label + ' NVMe SSD'], ['Cooler', opt('cool').label], ['Case', p.cs]];
+    if (sel.sto2) rows.splice(4, 0, ['Second drive', opt('sto2').label + ' NVMe SSD']);
     if (p.fans) rows.push(['Fans', p.fans + ' × 120 mm']);
     rows.push(['Windows', opt('win').label], ['Warranty', opt('war').label + ', parts and labour']);
     if (!ws && sel.theme) rows.push(['Theme pack', RD.theme(sel.theme).name]);
@@ -178,6 +192,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if ((b = e.target.closest('[data-g]'))) { var i = +b.dataset.g; track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); mark(i); return; }
     if (e.target.closest('#play')) { RD.toast('Build videos play here on the live site'); return; }
     if (e.target.closest('#add')) addToCart();
+    if (e.target.closest('#addset')) { RD.cart.add(p.id, JSON.parse(JSON.stringify(sel))); set.forEach(function (x) { RD.cart.add(x.id, {}); }); RD.openCart(); }
   });
   dock.addEventListener('click', function (e) { if (e.target.closest('[data-add]')) addToCart(); });
   function addToCart() {

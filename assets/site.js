@@ -19,6 +19,27 @@
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
 
+  /* ---------- trust: Google reviews (real, dated), true facts, a person to talk to ---------- */
+  var G = D.google;
+  RD.stars = function (n, cls) { var h = ''; for (var i = 1; i <= 5; i++) h += '<svg class="' + (i <= n ? 'on' : 'off') + '" aria-hidden="true"><use href="#i-star"/></svg>'; return '<span class="stars ' + (cls || '') + '" role="img" aria-label="' + n + ' out of 5 stars">' + h + '</span>'; };
+  RD.rating = function () { return '<a class="grt" href="' + G.url + '" target="_blank" rel="noopener">' + RD.stars(5, 'sm') + '<span>' + G.rating + ' on Google, ' + G.count + ' reviews</span></a>'; };
+  RD.reviews = function (h) {
+    return '<div class="rvh">' + (h || '') + '<p class="rvs"><b>' + G.rating + '</b>' + RD.stars(5) + '<span>' + G.count + ' reviews on Google</span></p></div>' +
+      '<div class="row rvr">' + G.reviews.map(function (r) {
+        return '<figure class="rv">' + RD.stars(r.stars, 'sm') + '<blockquote>“' + RD.esc(r.text) + '”</blockquote><figcaption>' + RD.esc(r.name) + ', ' + r.month + ', Google</figcaption></figure>';
+      }).join('') + '</div><a class="link" href="' + G.url + '" target="_blank" rel="noopener">Read all reviews on Google</a>';
+  };
+  RD.trust = function (cls) {
+    return '<ul class="trust ' + (cls || '') + '">' + [['shield', '3-year warranty, parts and labour, extendable to 5 years'], ['cycle', 'We pay shipping both ways on warranty repairs'], ['chat', 'Lifetime tech support'],
+      ['pin', 'Built and tested at 207 Hyde St, Yarraville'], ['truck', 'Free shipping on PCs over $1,000'], ['card', 'Afterpay and PayPal']].map(function (t) { return '<li>' + RD.icon(t[0]) + '<span>' + t[1] + '</span></li>'; }).join('') + '</ul>';
+  };
+  RD.talk = function () {
+    return '<div class="talk"><p>Talk to a builder</p><div class="ta"><a href="tel:1300935884">' + RD.icon('phone') + '1300 935 884</a><a href="mailto:sales@radiumpcs.com.au">' + RD.icon('mail') + 'Email</a><a href="contact.html">' + RD.icon('chat') + 'Chat</a></div></div>';
+  };
+  /* recently viewed (this browser only) */
+  RD.seen = function (id) { var l = RD.store.get('rd-seen', []).filter(function (x) { return x !== id; }); l.unshift(id); RD.store.set('rd-seen', l.slice(0, 9)); };
+  RD.seenList = function (not) { return RD.store.get('rd-seen', []).filter(function (x) { return x !== not; }).map(function (id) { return RD.any(id); }).filter(Boolean).slice(0, 8); };
+
   /* ---------- products ---------- */
   RD.products = D.products;
   RD.gear = D.gear;
@@ -69,7 +90,7 @@
 
   /* ---------- pricing ---------- */
   RD.defaults = function (p) {
-    var sel = { mem: p.ram, sto: p.sto, cool: 'stock', win: 'none', war: 3, theme: null, grill: null };
+    var sel = { mem: p.ram, sto: p.sto, sto2: 0, cool: 'stock', win: 'none', war: 3, theme: null, grill: null };
     if (p.type !== 'w' && RD.sale()) sel.grill = { d: 'logo', c: 'black', n: 3 };
     return sel;
   };
@@ -77,6 +98,7 @@
     return [
       { k: 'mem', label: 'Memory', opts: D.memOpts(p) },
       { k: 'sto', label: 'Storage', opts: D.up.sto },
+      { k: 'sto2', label: 'Second drive', opts: D.up.sto2 },
       { k: 'cool', label: 'Cooler', opts: D.up.cool },
       { k: 'win', label: 'Windows', opts: D.up.win },
       { k: 'war', label: 'Warranty', opts: D.up.war }
@@ -95,7 +117,7 @@
   RD.price = function (p, sel) {
     if (p.type === 'g') return { total: p.price, ups: [], adds: [] };
     var total = p.price, ups = [], adds = [];
-    RD.groups(p).forEach(function (g) { var o = optOf(g, sel[g.k]); total += o.add; if (o.add) ups.push({ label: g.k === 'war' ? o.label + ' warranty' : g.k === 'sto' ? o.label + ' SSD' : g.k === 'mem' ? o.label + ' memory' : o.label, add: o.add }); });
+    RD.groups(p).forEach(function (g) { var o = optOf(g, sel[g.k]); total += o.add; if (o.add) ups.push({ label: g.k === 'war' ? o.label + ' warranty' : g.k === 'sto2' ? o.label + ' second SSD' : g.k === 'sto' ? o.label + ' SSD' : g.k === 'mem' ? o.label + ' memory' : o.label, add: o.add }); });
     var t = sel.theme && RD.theme(sel.theme);
     if (t) { total += t.price; adds.push({ label: t.name + ' theme pack', add: t.price }); }
     if (sel.grill) {
@@ -136,6 +158,12 @@
     '<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></symbol>' +
     '<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h3M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>' +
     '<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>' +
+    '<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></symbol>' +
+    '<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.5-4.2 6.1-.8Z"/></symbol>' +
+    '<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.2a11 11 0 0 0 6.3 6.3l1.2-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"/></symbol>' +
+    '<symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17zM4 6.5l8 6.5 8-6.5"/></symbol>' +
+    '<symbol id="i-cycle" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></symbol>' +
+    '<symbol id="i-card" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></symbol>' +
     '</svg>';
   var gi = function (id, w) { var x = RD.item(id); return x.ph[0] + '?width=' + (w || 200); };
   var NAV = [
@@ -169,17 +197,19 @@
     '<button class="ib menu-btn" type="button" data-open="menu" aria-label="Menu">' + RD.icon('menu') + '</button>' + MARK +
     '<button class="hsearch" type="button" data-open="search">' + RD.icon('search') + 'Search PCs, keyboards, monitors</button><span class="sp"></span>' +
     '<button class="ib s-btn" type="button" data-open="search" aria-label="Search">' + RD.icon('search') + '</button>' +
+    '<a class="ib" href="account.html" aria-label="Account">' + RD.icon('user') + '</a>' +
     '<button class="ib" type="button" data-open="cart" aria-label="Cart">' + RD.icon('bag') + '<span class="cnt" hidden>0</span></button>' +
     '</div></header><div class="hnavw"><nav class="hnav" aria-label="Shop">' + navLinks() + '</nav></div>';
   var FOOTER = '<footer class="ftr"><div class="wrap"><div class="cols">' +
-    '<div>' + MARK + '<p class="addr">207 Hyde St, Yarraville VIC 3013<br>Pick-up and walk-ins Mon to Fri, 9:30 am to 5:30 pm<br><a href="tel:1300935884">1300 935 884</a></p></div>' +
-    '<nav aria-label="Shop"><a href="gaming-pcs.html">Gaming PCs</a><a href="workstations.html">Workstations</a><a href="gear.html">Gear</a><a href="builder.html">Build your own</a><a href="deals.html">Deals</a></nav>' +
-    '<nav aria-label="Support"><a href="help.html">Help</a><a href="track-order.html">Track order</a><a href="contact.html">Contact</a><a href="blog.html">Blog</a></nav>' +
-    '</div><div class="demo"><span>Concept demo. Not a live store.</span><button class="sw" type="button" role="switch" aria-checked="false" data-sale-switch>Sales mode<i></i></button></div></div></footer>';
+    '<div>' + MARK + '<p class="addr">207 Hyde St, Yarraville VIC 3013<br>Pick-up and walk-ins Mon to Fri, 9:30 am to 5:30 pm<br><a href="tel:1300935884">1300 935 884</a></p>' +
+    '<form class="nl" data-nl novalidate><label for="nl-e">Get new builds and deals by email</label><div class="nlr"><input class="inp" id="nl-e" type="email" autocomplete="email" placeholder="Email"><button class="btn ink" type="submit">Sign up</button></div><p class="nlm" role="status"></p></form></div>' +
+    '<nav aria-label="Shop"><a href="gaming-pcs.html">Gaming PCs</a><a href="workstations.html">Workstations</a><a href="gear.html">Gear</a><a href="builder.html">Build your own</a><a href="deals.html">Deals</a><a href="about.html">About</a></nav>' +
+    '<nav aria-label="Support"><a href="help.html">Help</a><a href="warranty.html">Warranty</a><a href="warranty.html#returns">Returns</a><a href="help.html#shipping">Shipping</a><a href="track-order.html">Track order</a><a href="contact.html">Contact</a><a href="account.html">Account</a></nav>' +
+    '</div><p class="pay"><span class="sr">We accept </span>Visa, Mastercard, Amex, PayPal, Apple Pay, Google Pay, Afterpay</p><div class="demo"><span>Concept demo. Not a live store.</span><button class="sw" type="button" role="switch" aria-checked="false" data-sale-switch>Sales mode<i></i></button></div></div></footer>';
   var SHEETS = '<div class="scrim" data-close></div>' +
     '<div class="sheet menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu"><div class="sheet-h">' + MARK + '<button class="ib" type="button" data-close aria-label="Close menu">' + RD.icon('close') + '</button></div>' +
     '<nav aria-label="Menu">' + navLinks(true) + '</nav>' +
-    '<div class="sub"><a href="quiz.html">Help me choose</a><a href="track-order.html">Track order</a><a href="contact.html">Contact</a><a href="blog.html">Blog</a><p>207 Hyde St, Yarraville</p></div></div>' +
+    '<div class="sub"><a href="quiz.html">Help me choose</a><a href="about.html">About the workshop</a><a href="warranty.html">Warranty</a><a href="track-order.html">Track order</a><a href="contact.html">Contact</a><a href="blog.html">Blog</a><p>207 Hyde St, Yarraville</p></div></div>' +
     '<div class="sheet search" id="search" role="dialog" aria-modal="true" aria-label="Search">' +
     '<form role="search" action="gaming-pcs.html" id="sform"><label class="sr" for="q">Search</label><input class="inp" id="q" name="q" type="search" placeholder="Search PCs, keyboards, monitors" autocomplete="off">' +
     '<button class="ib" type="button" data-close aria-label="Close search">' + RD.icon('close') + '</button></form><div class="sres" aria-live="polite"></div></div>' +
@@ -320,7 +350,7 @@
       if (g) specs = p.spec;
       else {
         var ups = pr.ups.filter(function (u) { return !/ (memory|SSD)$/.test(u.label); }).map(function (u) { return u.label; });
-        specs = p.gpu.replace(/ \d+GB$/, '') + ', ' + p.cpu + ', ' + l.sel.mem + ' GB, ' + l.sel.sto + ' TB' + (ups.length ? ', ' + ups.join(', ') : '');
+        specs = p.gpu.replace(/ \d+GB$/, '') + ', ' + p.cpu + ', ' + l.sel.mem + ' GB, ' + l.sel.sto + ' TB' + (l.sel.sto2 ? ' + ' + l.sel.sto2 + ' TB' : '') + (ups.length ? ', ' + ups.join(', ') : '');
         adds = pr.adds.map(function (a) { return '<li><span>' + RD.esc(a.label) + '</span><span>' + (a.free ? 'Free' : '+' + RD.fmt(a.add)) + '</span></li>'; }).join('');
       }
       return '<div class="line"><div class="top"><a class="w' + (g ? ' ctn' : '') + '" href="' + RD.url(p) + '" tabindex="-1">' + RD.pic(p, { w: 200, alt: '' }) + '</a>' +
@@ -329,16 +359,21 @@
         (adds ? '<ul class="adds">' + adds + '</ul>' : '') +
         '<div class="acts">' + (g ? '' : '<a class="tlink" href="' + RD.url(p) + '&edit=' + l.id + '" style="display:inline-flex;align-items:center">Edit build</a>') + '<button class="tlink muted" type="button" data-remove="' + l.id + '">Remove</button></div></div>';
     }).join('');
-    var tot = RD.cart.total();
-    foot.innerHTML = '<ul class="ticks">' +
-      '<li>' + RD.icon('check') + (pcs.length ? 'Free standard shipping' : 'Pick up free from Yarraville') + '</li>' +
-      '<li>' + RD.icon('check') + RD.esc(latest.short) + '</li>' +
+    var tot = RD.cart.total(), pick = RD.store.get('rd-del', 'ship') === 'pick';
+    /* delivery or pick-up, then the true facts and a way to talk to a builder; these scroll with the lines */
+    lines.innerHTML += '<div class="cx"><div class="seg" role="group" aria-label="Delivery"><button type="button" data-del="ship" aria-pressed="' + !pick + '">Deliver</button><button type="button" data-del="pick" aria-pressed="' + pick + '">Pick up</button></div>' +
+      '<ul class="ticks">' +
+      '<li>' + RD.icon('check') + (pick ? 'Pick up from 207 Hyde St, Yarraville, Mon to Fri, 9:30 am to 5:30 pm' : pcs.length ? 'Free standard shipping' : 'Shipping worked out at checkout') + '</li>' +
+      '<li>' + RD.icon('check') + RD.esc(pick ? latest.short.replace('Usually ships by', 'Usually ready by').replace('Usually out', 'Usually ready') : latest.short) + '</li>' +
       (pcs.length ? '<li>' + RD.icon('check') + Math.max.apply(null, pcs.map(function (l) { return +l.sel.war || 3; })) + '-year warranty, parts and labour</li>' : '') + '</ul>' +
-      '<div class="tot"><span>Total</span><b>' + RD.fmt(tot) + '</b></div>' +
-      '<p class="gst">GST included (' + RD.fmt(tot / 11) + ')</p>' +
+      RD.talk() + '</div>';
+    foot.innerHTML = '<div class="tot"><span>Total</span><b>' + RD.fmt(tot) + '</b></div>' +
+      '<p class="gst">GST included (' + RD.fmt(tot / 11) + ')</p>' + RD.rating() +
       '<button class="btn" type="button" data-checkout style="width:100%">Checkout</button><p class="note" hidden>Concept demo: checkout is switched off.</p>';
   };
   RD.$('#cart').addEventListener('click', function (e) {
+    var dv = e.target.closest('[data-del]');
+    if (dv) { RD.store.set('rd-del', dv.getAttribute('data-del')); RD.renderCart(); var f2 = RD.$('#cart [data-del="' + dv.getAttribute('data-del') + '"]'); f2 && f2.focus(); return; }
     var r = e.target.closest('[data-remove]');
     if (r) {
       var id = r.getAttribute('data-remove'), idx = cart.map(function (x) { return x.id; }).indexOf(id), l = cart[idx];
@@ -350,6 +385,15 @@
     if (e.target.closest('[data-checkout]')) { var nt = RD.$('#cart .note'); nt.hidden = false; }
   });
   RD.renderCart();
+  /* newsletter: shows success only, nothing is sent */
+  doc.addEventListener('submit', function (e) {
+    var f = e.target.closest('[data-nl]'); if (!f) return;
+    e.preventDefault();
+    var i = f.querySelector('input'), m = f.querySelector('.nlm'), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim());
+    i.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    m.textContent = ok ? 'Thanks, you’re on the list. This is a demo, so nothing was sent.' : 'Enter an email like name@example.com';
+    if (ok) i.value = '';
+  });
   window.addEventListener('storage', function (e) { if (e.key === 'rd-cart') { cart = RD.store.get('rd-cart', []).filter(okLine); RD.renderCart(); } });
 
   /* ---------- shared tiles ---------- */

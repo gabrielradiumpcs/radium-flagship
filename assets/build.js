@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }).join('') + '</div>' : '') + '</div>' +
     '<aside class="bside" aria-label="Your build">' +
       '<p class="kind">Custom gaming PC</p><h1>' + esc(b.name) + '</h1>' +
-      '<div class="pr"><b data-total></b><span>Includes GST</span></div><p class="ap" data-ap></p>' +
+      '<div class="pr"><b data-total></b><span>Includes GST</span></div><p class="ap" data-ap></p>' + RD.rating() +
       '<div class="facts"><p>' + RD.icon('truck') + '<span data-ship></span></p><p>' + RD.icon('shield') + '<span>3-year warranty, parts and labour</span></p></div>' +
       '<div class="dt buyd"><button class="btn add" type="button" data-add></button><button class="why" type="button" data-why data-step="os" hidden></button>' +
         '<button class="tlink share" type="button" data-share>Save and share this build</button></div>' +
@@ -129,13 +129,13 @@ document.addEventListener('DOMContentLoaded', function () {
     $$('[data-add]').forEach(function (a) { a.textContent = editId ? 'Update cart' : 'Add to cart'; a.disabled = !done; a.setAttribute('aria-describedby', done ? '' : 'why'); });
     var why = $('[data-why]'); why.hidden = done; why.id = 'why'; why.textContent = 'Choose Windows to finish your build';
     var bar = $('[data-bar2]');
-    bar.innerHTML = done ? esc(sh.range.replace('Usually ships', 'Ships')) + ' · 3-year warranty' : '<button class="tlink" type="button" data-step="os">Choose Windows to finish your build</button>';
+    bar.innerHTML = done ? esc(sh.range.replace('Usually ships', 'Ships')) + ', 3-year warranty' : '<button class="tlink" type="button" data-step="os">Choose Windows to finish your build</button>';
     $$('[data-res]').forEach(function (x) { x.setAttribute('aria-pressed', +x.dataset.res === res); });
     var f = B.fps(sel, res), games = D.games.slice().sort(function (x, y) { return (y.k === play) - (x.k === play); });
     $('[data-fps]').innerHTML = f ? games.map(function (g) { return '<div><b>' + f[g.k] + '</b><span>' + g.name + '</span></div>'; }).join('') : '<p class="fnote" style="grid-column:1/-1">Add a graphics card to see estimated fps.</p>';
     $$('[data-parts]').forEach(function (u) { u.innerHTML = partsList(); });
     $$('[data-col]').forEach(function (a) { var x = B.base(a.dataset.col); if (x !== b) a.href = 'build.html?' + B.query(x, carry(x)); });
-    $('#steps').innerHTML = '<h2 class="sr">Choose your parts</h2>' + STEPS.map(stepHtml).join('') + '<p class="help">Not sure? <a class="link" href="quiz.html">Help me choose</a></p>';
+    $('#steps').innerHTML = '<h2 class="sr">Choose your parts</h2>' + STEPS.map(stepHtml).join('') + '<p class="help">Not sure? <a class="link" href="quiz.html">Help me choose</a></p><div class="talkw">' + RD.talk() + '</div>';
     url();
     if (keepFocus) { var el = $(keepFocus); if (el) el.focus({ preventScroll: true }); }
   }
