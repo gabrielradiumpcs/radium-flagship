@@ -384,7 +384,8 @@
     }
     if (e.target.closest('[data-checkout]')) { var nt = RD.$('#cart .note'); nt.hidden = false; }
   });
-  RD.renderCart();
+  /* Draw the cart once the whole script has run, so every helper it calls exists. */
+  Promise.resolve().then(function () { RD.renderCart(); });
   /* newsletter: shows success only, nothing is sent */
   doc.addEventListener('submit', function (e) {
     var f = e.target.closest('[data-nl]'); if (!f) return;
