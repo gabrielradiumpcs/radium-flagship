@@ -46,6 +46,12 @@ details .a{padding:0 0 20px;max-width:66ch;font-size:17px;line-height:1.55}
  .contact .in{grid-template-columns:repeat(3,auto);justify-content:space-between;align-items:center}
  .contact .btn{margin:0;width:200px}
 }
+
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.tl a{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;border:1px solid var(--rule);border-radius:4px;font-size:17px;font-weight:500}
+.tl a .ic{flex:none;width:24px;height:24px}
+.topic,.feat{scroll-margin-top:80px}
+@media (min-width:1024px){.tl{grid-template-columns:repeat(5,1fr);margin-top:24px}}
 </style>
 </head>
 <body data-nav="help">
@@ -58,6 +64,7 @@ details .a{padding:0 0 20px;max-width:66ch;font-size:17px;line-height:1.55}
       <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
       <input class="inp" id="hq" type="search" placeholder="Search help" autocomplete="off">
     </form>
+    <nav class="tl" aria-label="Help topics"><a href="#shipping"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><span>Shipping</span></a><a href="#warranty"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Warranty</span></a><a href="#payment"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg><span>Payment</span></a><a href="#visit"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Visits</span></a><a href="#choosing"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span>Choosing a PC</span></a></nav>
   </div>
 
   <section class="feat" data-item data-text="how much fps do you need for a 144 hz monitor guide refresh rate">

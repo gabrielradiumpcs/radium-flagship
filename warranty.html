@@ -16,13 +16,23 @@
 <style>
 .wt{max-width:calc(720px + 2*var(--gut));margin:0 auto;padding:24px var(--gut) 0}
 .wt h1{font:500 32px/1.12 var(--d);letter-spacing:-.02em}
-.wt section{margin-top:44px}
-.wt h2{font:500 22px/1.2 var(--d);margin-bottom:10px}
-.wt p{font-size:17px;line-height:1.55}
-.wt p+p{margin-top:12px}
-.wt .list{margin-top:14px}
-.wt .list li{display:flex;justify-content:space-between;gap:16px;font-size:17px}
-.wt .list b{font:600 17px/1.4 var(--d)}
+
+.fx{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:4px}
+.fx li{display:flex;align-items:center;gap:14px;min-height:56px;font-size:19px;line-height:1.3;border-top:1px solid var(--rule)}
+.fx li:last-child{border-bottom:1px solid var(--rule)}
+.fx .ic{flex:none;width:26px;height:26px}
+.wq{margin-top:32px;max-width:720px}
+.wq details{border-bottom:1px solid var(--rule)}
+.wq details:first-child{border-top:1px solid var(--rule)}
+.wq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:10px 0;font-size:18px;line-height:1.35;font-weight:500;cursor:pointer;list-style:none}
+.wq summary::-webkit-details-marker{display:none}
+.wq summary::after{content:"+";font-size:26px;line-height:1;flex:none;width:44px;text-align:center}
+.wq details[open] summary::after{content:"2"}
+.wq .a{padding:0 0 18px;font-size:16px;line-height:1.55}
+.wq .a p+p{margin-top:8px}
+.wq .pr{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:6px;font-size:17px}
+.wq .pr b{font-weight:600}
+.acl{margin-top:20px;font-size:16px;line-height:1.55;max-width:720px}
 .wt .talk{margin-top:16px}
 @media (min-width:1024px){.wt{padding-top:48px}.wt h1{font-size:44px}}
 </style>
@@ -32,28 +42,13 @@
 <main id="main">
 <div class="wt">
   <h1>Warranty and returns</h1>
-  <section aria-labelledby="w3">
-    <h2 id="w3">3-year warranty</h2>
-    <p>Every Radium PC has a 3-year warranty, parts and labour. It’s return-to-base, and we pay shipping both ways.</p>
-  </section>
-  <section aria-labelledby="ext">
-    <h2 id="ext">Extend it</h2>
-    <p>Add more time when you order, under Upgrades on any PC.</p>
-    <ul class="list">
-      <li><span>4 years, parts and labour</span><b>+$149</b></li>
-      <li><span>5 years, parts and labour</span><b>+$249</b></li>
-    </ul>
-  </section>
-  <section aria-labelledby="sup">
-    <h2 id="sup">Lifetime tech support</h2>
-    <p>Call 1300 935 884 or email sales@radiumpcs.com.au whenever you need help with your PC.</p>
-  </section>
-  <section id="returns" aria-labelledby="ret">
-    <h2 id="ret">Returns and damage</h2>
-    <p>Want to return something, or did it arrive damaged? Contact us and we’ll sort it.</p>
-    <p>Your rights under the Australian Consumer Law aren’t affected.</p>
-    <div id="talk"></div>
-  </section>
+  <ul class="fx"><li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>3 years, parts and labour</li><li><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>We pay shipping both ways</li><li><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Lifetime tech support</li></ul>
+  <div class="wq">
+    <details><summary>Extend cover</summary><div class="a"><div class="pr"><span>4 years <b>+$149</b></span><span>5 years <b>+$249</b></span></div><p>Add it under Upgrades on any PC.</p></div></details>
+    <details><summary>Contact support</summary><div class="a"><p>Call 1300 935 884 or email sales@radiumpcs.com.au, for as long as you own the PC.</p></div></details>
+    <details id="returns"><summary>Damaged or faulty?</summary><div class="a"><p>Contact us and we’ll sort it.</p><p>Your rights under the Australian Consumer Law aren’t affected.</p></div></details>
+  </div>
+  <div id="talk" style="margin-top:20px"></div>
 </div>
 </main>
 <div id="ftr"></div>
