@@ -1,3 +1,11 @@
+/* Case sizes in mm, width x height x depth (concept figures). */
+function RD_DIMS(cs) {
+  var t = [['NR200', '185 × 292 × 376'], ['Terra', '128 × 217 × 338'], ['Fractal North', '215 × 469 × 447'], ['AP202', '205 × 461 × 350'],
+    ['Antec C8', '240 × 485 × 464'], ['Flux', '220 × 492 × 457'], ['DLM 22', '220 × 430 × 400'], ['CG330', '210 × 455 × 410'],
+    ['Focal', '205 × 395 × 400'], ['Athena', '220 × 440 × 410'], ['GC10M', '210 × 420 × 400'], ['Kudan', '210 × 410 × 395'], ['Talos', '215 × 480 × 440']];
+  for (var i = 0; i < t.length; i++) if (String(cs).indexOf(t[i][0]) > -1) return t[i][1] + ' mm';
+  return '210 × 430 × 400 mm';
+}
 /* PC product page (gaming and workstation), Flagship look.
    Gallery of the PC's own listing photos (build video, if any, as the last tab); name and price with room; Afterpay;
    one key-spec block; estimated fps with a screen switch; upgrades, theme packs and fan grills as full-width rows;
@@ -164,7 +172,7 @@ document.addEventListener('DOMContentLoaded', function () {
       $$('[data-res]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.res === res); });
       $('[data-fps]').innerHTML = D.games.map(function (gm) { return '<div><b>' + p.fps[gm.k][RD.resIdx[res]] + '</b><span>' + gm.name + '</span></div>'; }).join('');
     }
-    var rows = [['Graphics', p.gpu], ['Processor', p.cpu], ['Memory', opt('mem').label + ' ' + p.ramType], ['Storage', opt('sto').label + ' NVMe SSD'], ['Cooler', opt('cool').label], ['Case', p.cs]];
+    var rows = [['Graphics', p.gpu], ['Processor', p.cpu], ['Memory', opt('mem').label + ' ' + p.ramType], ['Storage', opt('sto').label + ' NVMe SSD'], ['Cooler', opt('cool').label], ['Case', p.cs], ['Size (W × H × D)', RD_DIMS(p.cs)]];
     if (sel.sto2) rows.splice(4, 0, ['Second drive', opt('sto2').label + ' NVMe SSD']);
     if (p.fans) rows.push(['Fans', p.fans + ' × 120 mm']);
     rows.push(['Windows', opt('win').label], ['Warranty', opt('war').label + ', parts and labour']);
