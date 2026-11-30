@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gaming PCs, built in Yarraville | Radium concept demo</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" type="image/png" href="logo/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.shopify.com"><link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400..700&family=Wix+Madefor+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" as="image" href="https://cdn.shopify.com/s/files/1/0549/6638/6775/files/Focal_Light_152c28f3-b6f3-4809-a1e6-00d374a23b8e.png?width=800" media="(max-width:1023px)">
+<link rel="preload" as="image" href="img/gpu-hands.webp" media="(min-width:1024px)">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rd-sale',m[1]);if(localStorage.getItem('rd-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js" defer></script>
+<script src="assets/site.js" defer></script>
+<style>
+/* home: photo-led hero, the range straight under it */
+.dt{display:none}
+.hero{display:block;color:var(--ink)}
+.hero .hph{display:block;aspect-ratio:390/296;max-height:520px;overflow:hidden;background:#E6E6E6}
+.hero .hph img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.hero .cap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--gut) 0}
+.hero .hn{font:500 22px/1.2 var(--d);letter-spacing:-.015em}
+.hero .hp{font:600 18px/1.3 var(--d)}
+.hero .hs{font-size:14px;color:var(--ink2)}
+.hero .btn{height:48px;padding:0 26px}
+.cats{display:grid;grid-auto-flow:column;grid-auto-columns:88px;gap:12px;overflow-x:auto;padding:16px var(--gut) 4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats a{display:block;color:var(--ink)}
+.cats .w{height:80px}
+.cats .w.ctn img{padding:10%}
+.cats span.l{display:block;margin-top:6px;font:500 14px/1.3 var(--f)}
+.cats .soft{display:flex;flex-direction:column;justify-content:flex-end;height:80px;padding:10px;border-radius:6px;background:var(--soft);font:500 15px/1.15 var(--d)}
+.newin{padding-top:24px}
+.newin .row{grid-auto-columns:176px}
+.newin .sec-h .link{display:none}
+.vall{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;border-radius:6px;background:var(--soft);font:500 16px/1.2 var(--d);text-decoration:underline;text-underline-offset:3px}
+.byo-p{margin-top:40px}
+.rts{display:grid;gap:12px}
+.co{display:grid;grid-template-columns:132px 1fr;background:#fff;border-radius:8px;overflow:hidden;color:var(--ink);border:1px solid var(--line)}
+.co .w{border-radius:0;aspect-ratio:1/1}
+.co .tx{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px 16px}
+.co h3{font:500 17px/1.25 var(--d)}
+.co .p{font:600 18px/1.2 var(--d)}
+.co .s2{font-size:14px;line-height:1.4;color:var(--ink2)}
+.co:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.packs a{display:block}
+.packs .w{aspect-ratio:1/1;background:#dfe6ee}
+.packs b{display:block;font:500 16px/1.3 var(--f);margin-top:8px}
+.packs span.pr{display:block;color:var(--ink2);font-size:15px}
+.ws .w{aspect-ratio:4/3;margin-bottom:16px}
+.ws .list a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;font-size:17px}
+.ws .list a span{color:var(--ink2);font-size:15px;white-space:nowrap}
+.visit p{margin-top:8px;font-size:16px;color:var(--ink2)}
+.reads-s{margin-top:40px}
+.reads{display:grid;gap:20px}
+.reads a{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center}
+.reads .w{aspect-ratio:4/3}
+.reads b{font:500 17px/1.3 var(--d)}
+.camp-h{margin-top:40px}
+@media (min-width:700px){
+  .packs{gap:20px}
+  .rts{grid-template-columns:1fr 1fr;gap:20px}
+}
+@media (min-width:1024px){
+  .ph{display:none}
+  .dt{display:block}
+  .grid .tile.dt{display:block}
+  .hz{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:20px;padding-top:20px}
+  .ed{position:relative;display:block;aspect-ratio:840/472;border-radius:8px;overflow:hidden;background:#EDEDEB}
+  .ed img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+  .ed .ecap{position:absolute;left:40px;top:34px;display:flex;align-items:center;gap:24px}
+  .ed h1{font:500 40px/1.1 var(--d);letter-spacing:-.025em}
+  .cos{display:grid;grid-template-rows:1fr 1fr;gap:16px;min-height:0}
+  .cos .co{grid-template-columns:minmax(0,46%) 1fr}
+  .cos .co .w{aspect-ratio:auto;height:100%}
+  .cos .co .tx{justify-content:flex-start;padding:22px 22px 20px;gap:0}
+  .cos .co h3{font-size:18px}
+  .cos .co .p{margin-top:10px;font-size:20px}
+  .cos .co .s2{margin-top:10px;font-size:15px}
+  .cos .co .lk{margin-top:auto;font:500 15px/1 var(--f);text-decoration:underline;text-underline-offset:3px}
+  .cos .byo{display:grid;grid-template-columns:minmax(0,46%) 1fr;border-radius:8px}
+  .cos .byo .w{aspect-ratio:auto;height:100%}
+  .cos .byo .cap{flex-direction:column;align-items:flex-start;justify-content:space-between;padding:22px}
+  .cats{grid-auto-flow:row;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px;overflow:visible;padding:24px var(--gut) 0;max-width:calc(var(--max) + 2*var(--gut));margin:0 auto}
+  .cats .w,.cats .soft{height:148px}
+  .cats .soft{padding:16px;font-size:20px}
+  .cats span.l{margin-top:10px;font-size:15px}
+  .newin{padding-top:56px}
+  .newin .sec-h .link{display:inline-flex}
+  .vall{display:none}
+  .rts .co{grid-template-columns:200px 1fr}
+  .rts .co .tx{padding:20px 24px}
+  .packs{gap:24px}
+  .ws{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .ws .w{margin:0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .reads-s{margin-top:0}
+  .reads a{grid-template-columns:200px 1fr}
+  .camp-h{margin-top:56px}
+}
+</style>
+</head>
+<body data-nav="">
+<div id="hdr"></div>
+<main id="main">
+  <!-- phone: one product, photo-led -->
+  <section class="hero ph" aria-label="Featured">
+    <h1 class="sr">Radium PCs, hand-built in Melbourne</h1>
+    <a class="hph" href="pc.html?id=focal-light-core" tabindex="-1"><img src="https://cdn.shopify.com/s/files/1/0549/6638/6775/files/Focal_Light_152c28f3-b6f3-4809-a1e6-00d374a23b8e.png?width=800" width="390" height="296" alt="Focal Light: Core, white case with a glass side" loading="lazy" fetchpriority="high"></a>
+    <div class="cap"><div><h2 class="hn">Focal Light: Core</h2><p class="hp">$1,899</p></div><a class="btn" href="pc.html?id=focal-light-core">Shop</a></div>
+  </section>
+
+  <!-- desktop: the workshop, one PC and Build your own -->
+  <section class="hz wrap dt" aria-label="Featured">
+    <div class="ed">
+      <img src="img/gpu-hands.webp" width="840" height="473" loading="lazy" alt="A Radium builder preparing a white RTX graphics card on the bench">
+      <div class="ecap"><h1>Hand-built in Melbourne</h1><a class="btn" href="gaming-pcs.html">Shop gaming PCs</a></div>
+    </div>
+    <div class="cos" id="cos"></div>
+  </section>
+
+  <nav class="cats" aria-label="Shop by category" id="cats"></nav>
+
+  <section class="wrap newin" aria-labelledby="ni">
+    <div class="sec-h"><h2 class="h2" id="ni">New in</h2><a class="link" href="gear.html">View all</a></div>
+    <div class="row" id="new"></div>
+  </section>
+
+  <div class="wrap camp-h" data-sale><a class="camp" href="deals.html" style="border-radius:8px"><img src="https://radiumpcs.com.au/cdn/shop/files/6_Radium_Logo_black.png?width=160" alt="" width="56" height="56" loading="lazy"><span class="t">Free fan-grill 3-pack with every gaming PC</span></a></div>
+
+  <div class="wrap byo-p ph" id="byo"></div>
+
+  <section class="sec wrap" aria-labelledby="gp">
+    <div class="sec-h"><h2 class="h2" id="gp">Gaming PCs</h2><a class="link" href="gaming-pcs.html">View all 22</a></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="rt">
+    <div class="sec-h"><h2 class="h2" id="rt">Ready to ship</h2><a class="link" href="gaming-pcs.html?ship=rts">View all</a></div>
+    <div class="rts" id="rts"></div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="gr">
+    <div class="sec-h"><h2 class="h2" id="gr">Gear</h2><a class="link" href="gear.html">View all</a></div>
+    <div class="row" id="gear"></div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="tp">
+    <div class="sec-h"><h2 class="h2" id="tp">Theme packs</h2><a class="link" href="deals.html#packs">More add-ons</a></div>
+    <div class="packs">
+      <a href="pc.html?id=talos-prime#addons"><span class="w"><img src="https://radiumpcs.com.au/cdn/shop/files/theme-pack-sakura.webp?width=480" alt="Sakura theme pack: white fan grills with a cherry blossom branch and a cat" loading="lazy"></span><b>Sakura</b><span class="pr">+$65</span></a>
+      <a href="pc.html?id=talos-prime#addons"><span class="w"><img src="https://radiumpcs.com.au/cdn/shop/files/theme-pack-roman.webp?width=480" alt="Roman theme pack: V and X fan grills, an eagle statue, an SPQR plaque and the Colosseum" loading="lazy"></span><b>Roman</b><span class="pr">+$65</span></a>
+      <a href="pc.html?id=talos-prime#addons"><span class="w"><img src="https://radiumpcs.com.au/cdn/shop/files/theme-pack-egypt.webp?width=480" alt="Egypt theme pack: scarab and lotus fan grills, a winged sun and keychains" loading="lazy"></span><b>Egypt</b><span class="pr">+$65</span></a>
+    </div>
+  </section>
+
+  <section class="sec wrap ws" aria-labelledby="wsh">
+    <a class="w" href="workstations.html" tabindex="-1"><img src="https://cdn.shopify.com/s/files/1/0549/6638/6775/files/Fractal_North_0502ccb2-bdc2-42d3-9944-07c1137b6505.png?width=900" alt="Creator WS Core workstation" loading="lazy"></a>
+    <div>
+      <h2 class="h2" id="wsh" style="margin-bottom:16px">Workstations</h2>
+      <ul class="list" id="uses"></ul>
+    </div>
+  </section>
+
+  <div class="sec wrap two">
+    <div class="visit"><h2 class="h3">Visit the workshop</h2><p>207 Hyde St, Yarraville. Mon to Fri, 9:30 am to 5:30 pm.</p><a class="link" href="contact.html">Contact</a></div>
+    <section aria-labelledby="rd" class="reads-s">
+      <h2 class="h3" id="rd" style="margin-bottom:16px">Before you buy</h2>
+      <div class="reads">
+        <a href="help-fps-144hz.html"><span class="w"><img src="img/gpu-stand.webp" alt="" loading="lazy" style="object-position:70% 50%"></span><b>How much fps do you need for a 144 Hz monitor?</b></a>
+        <a href="blog-build-story.html"><span class="w"><img src="https://cdn.shopify.com/s/files/1/0549/6638/6775/files/talos1.png?width=400" alt="" loading="lazy"></span><b>One build, start to finish</b></a>
+      </div>
+    </section>
+  </div>
+</main>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var f = RD.find, it = RD.item, esc = RD.esc;
+  function co(p, lk) {
+    return '<a class="co" href="' + RD.url(p) + '"><span class="w' + (p.type === 'g' ? ' ctn' : '') + '">' + RD.pic(p, { w: 500, alt: '' }) + '</span><span class="tx"><h3>' + esc(p.short || p.name) + '</h3><span class="p">' + RD.fmt(p.price) + '</span>' +
+      '<span class="s2">' + (p.type === 'g' ? esc(p.spec) : esc(p.gpu) + '<br>' + esc(p.cpu) + ', ' + p.sto + ' TB SSD') + '</span>' + (lk ? '<span class="lk">Shop</span>' : '<span class="s2">' + esc(RD.ship(p).short) + '</span>') + '</span></a>';
+  }
+  RD.$('#cos').innerHTML = co(f('focal-light-core'), 1) + RD.byo();
+  RD.$('#byo').innerHTML = RD.byo();
+  var C = [['gaming-pcs.html', 'Gaming PCs', RD.src(f('delta-core-black'), 320)], ['workstations.html', 'Workstations', RD.src(f('creator-ws-core'), 320)],
+    ['gear.html?cat=monitors', 'Monitors', RD.src(it('msi-mag-275qf-e20'), 320), 1], ['gear.html?cat=keyboards', 'Keyboards', RD.src(it('nuphy-wh80-he'), 320), 1],
+    ['gear.html?cat=mice', 'Mice', RD.src(it('mchose-a5-v3'), 320), 1], ['gear.html?cat=headsets', 'Headsets', RD.src(it('mchose-v9-turbo'), 320), 1],
+    ['builder.html', 'Build your own', 'img/itx-held.webp']];
+  RD.$('#cats').innerHTML = C.map(function (c) {
+    return '<a href="' + c[0] + '"><span class="w' + (c[3] ? ' ctn' : '') + '"><img src="' + c[2] + '" alt="" loading="lazy"' + (c[1] === 'Build your own' ? ' style="object-position:58% 40%"' : '') + '></span><span class="l">' + c[1] + '</span></a>';
+  }).join('') + '<a href="deals.html"><span class="soft" data-sale>Free fan-grill 3-pack</span><span class="w ctn" data-nosale><img src="https://radiumpcs.com.au/cdn/shop/files/2_Hitmarker_black.png?width=300" alt="" loading="lazy"></span><span class="l">Deals</span></a>';
+  RD.$('#new').innerHTML = [it('nuphy-field75-he-v2'), it('mchose-v9-turbo'), it('keychron-g6-he'), f('focal-dark-pro'), it('msi-mag-275qf-e20'), it('lofree-flow-2-84')].map(function (p) { return RD.tile(p, { mini: 1 }); }).join('') + '<a class="vall" href="gear.html">View all</a>';
+  var picks = ['talos-core', 'delta-core-black', 'apex-core', 'kudan-elite', 'talos-elite', 'omen-prime', 'apex-elite', 'omen-ultra'].map(f);
+  RD.$('#grid').innerHTML = picks.map(function (p, i) { return RD.tile(p).replace('class="tile"', 'class="tile' + (i > 3 ? ' dt' : '') + '"'); }).join('');
+  RD.$('#rts').innerHTML = RD.gaming.filter(function (p) { return p.ship === 'rts'; }).map(function (p) { return co(p); }).join('');
+  RD.$('#gear').innerHTML = ['msi-mag-255f-x24', 'keychron-k10-ultra', 'mchose-l7-ultra', 'mchose-v9-pro', 'nuphy-node75', 'wlmouse-beast-x-v2'].map(function (id) { return RD.tile(it(id), { mini: 1 }); }).join('');
+  RD.$('#uses').innerHTML = ['office', 'cad', 'ai', 'video'].map(function (k) {
+    var from = Math.min.apply(null, RD.workstations.filter(function (p) { return p.use === k; }).map(function (p) { return p.price; }));
+    return '<li><a href="workstations.html#' + k + '">' + esc(RD.D.uses[k].name) + '<span>From ' + RD.fmt(from) + '</span></a></li>';
+  }).join('');
+});
+</script>
+</body>
+</html>

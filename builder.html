@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Build your own | Radium concept demo</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" type="image/png" href="logo/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.shopify.com"><link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400..700&family=Wix+Madefor+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pdp.css">
+<link rel="stylesheet" href="assets/builder.css">
+<link rel="preload" as="image" href="img/itx-held.webp">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rd-sale',m[1]);if(localStorage.getItem('rd-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js" defer></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/builder.js" defer></script>
+</head>
+<body data-nav="build">
+<div id="hdr"></div>
+<main id="main">
+  <section class="lh wrap-d" aria-labelledby="h">
+    <div class="w"><img src="img/itx-held.webp" alt="A Radium builder holding a white mini-ITX motherboard over the bench" fetchpriority="high"></div>
+    <div class="lt">
+      <h1 id="h">Build your own</h1>
+      <p class="sub">Built and tested in Yarraville</p>
+      <div class="facts"><p><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><span id="ship"></span></p></div>
+      <div class="goal" id="goal"></div>
+      <p class="help"><a class="link" href="quiz.html">Help me choose</a></p>
+    </div>
+  </section>
+  <section class="sec wrap cards" aria-labelledby="sb">
+    <div class="sec-h"><h2 class="h2" id="sb">Starting builds</h2><span class="n" id="n" aria-live="polite"></span></div>
+    <div class="grid" id="cards"></div>
+  </section>
+</main>
+<div id="ftr"></div>
+<script>
+/* goal first: what you play, which screen, what budget; then starting builds whose card is exactly the builder's default */
+document.addEventListener('DOMContentLoaded', function () {
+  var B = RD.B, D = RD.D, esc = RD.esc;
+  var SCR = [[1080, '1080p'], [1440, '1440p'], [2160, '4K']], BUD = [['lt15', 'Under $1,500'], ['15to25', '$1,500 to $2,500'], ['gt25', '$2,500+']];
+  var st = { play: RD.param('play') || '', screen: +RD.param('screen') || 0, budget: RD.param('budget') || '' };
+  if (!D.games.some(function (g) { return g.k === st.play; })) st.play = '';
+  if (!SCR.some(function (s) { return s[0] === st.screen; })) st.screen = 0;
+  if (!BUD.some(function (x) { return x[0] === st.budget; })) st.budget = '';
+  RD.$('#ship').textContent = 'Usually ships in 10–15 business days, ' + RD.ship({ ship: 'bld' }).range.replace('Usually ships ', '');
+  function inBud(p) { return st.budget === 'lt15' ? p < 1500 : st.budget === '15to25' ? p >= 1500 && p <= 2500 : st.budget === 'gt25' ? p > 2500 : true; }
+  function fits(b) { return (!st.screen || B.tier(b.def) >= st.screen) && inBud(b.price); }
+  function chip(attr, v, label, on) { return '<button class="chip" type="button" data-' + attr + '="' + v + '" aria-pressed="' + on + '">' + label + '</button>'; }
+  function render() {
+    RD.$('#goal').innerHTML =
+      '<div class="gq" role="group" aria-labelledby="g1"><p id="g1">What do you play?</p><div class="qchips">' + D.games.map(function (g) { return chip('play', g.k, g.name, st.play === g.k); }).join('') + '</div></div>' +
+      '<div class="gq" role="group" aria-labelledby="g2"><p id="g2">Which screen?</p><div class="qchips">' + SCR.map(function (s) { return chip('screen', s[0], s[1], st.screen === s[0]); }).join('') + '</div></div>' +
+      '<div class="gq" role="group" aria-labelledby="g3"><p id="g3">Budget</p><div class="qchips">' + BUD.map(function (x) { return chip('budget', x[0], x[1], st.budget === x[0]); }).join('') + '</div></div>';
+    var any = !!(st.play || st.screen || st.budget), list = B.bases.slice().sort(function (a, b) { return (any ? fits(b) - fits(a) : 0) || a.price - b.price; });
+    var best = any && fits(list[0]) ? list[0] : null, game = st.play || 'fn', gname = D.games.filter(function (g) { return g.k === game; })[0].name;
+    RD.$('#n').textContent = (any ? list.filter(fits).length + ' of ' : '') + list.length + ' builds';
+    RD.$('#cards').innerHTML = list.map(function (b) {
+      var c = B.card(b), res = st.screen || B.tier(b.def) || 1080, f = B.fps(b.def, res);
+      var u = 'build.html?base=' + b.id + (st.screen ? '&res=' + st.screen : '') + (st.play ? '&play=' + st.play : '');
+      return '<a class="tile bc" href="' + u + '"><span class="w"><img src="' + b.img + '?width=600" alt="" loading="lazy">' + (b === best ? '<span class="pill best">Best fit</span>' : '') + '</span>' +
+        '<h3>' + esc(b.name) + '</h3><p class="sp">' + esc(c[0]) + '<br>' + esc(c[1]) + '</p>' +
+        (any && f ? '<p class="fp">' + f[game] + ' fps in ' + gname + ' at ' + RD.resName[res] + ', estimated</p>' : '') +
+        '<span class="p">' + RD.fmt(b.price) + '</span></a>';
+    }).join('');
+    var u = new URLSearchParams(); if (st.play) u.set('play', st.play); if (st.screen) u.set('screen', st.screen); if (st.budget) u.set('budget', st.budget);
+    history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-play],[data-screen],[data-budget]'); if (!t || !RD.$('#goal').contains(t)) return;
+    var f;
+    if (t.dataset.play) { st.play = st.play === t.dataset.play ? '' : t.dataset.play; f = '[data-play="' + t.dataset.play + '"]'; }
+    else if (t.dataset.screen) { var v = +t.dataset.screen; st.screen = st.screen === v ? 0 : v; f = '[data-screen="' + v + '"]'; }
+    else { st.budget = st.budget === t.dataset.budget ? '' : t.dataset.budget; f = '[data-budget="' + t.dataset.budget + '"]'; }
+    render(); var el = RD.$('#goal ' + f); if (el) el.focus();
+  });
+  render();
+});
+</script>
+</body>
+</html>

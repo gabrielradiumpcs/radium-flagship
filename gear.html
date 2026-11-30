@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gear | Radium concept demo</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" type="image/png" href="logo/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.shopify.com"><link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400..700&family=Wix+Madefor+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rd-sale',m[1]);if(localStorage.getItem('rd-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js" defer></script>
+<script src="assets/site.js" defer></script>
+<style>
+/* gear: category tabs, then products */
+.tabs{display:flex;gap:4px;overflow-x:auto;margin:14px calc(-1*var(--gut)) 0;padding:0 var(--gut);border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 12px;font:500 16px/1 var(--f);color:var(--ink2);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs a:hover{color:var(--ink)}
+.tools{margin-top:16px}
+@media (min-width:1024px){
+  .tabs{margin:20px 0 0;padding:0;gap:12px}
+  .tabs a{padding:0 4px;font-size:17px}
+  .shop{margin-top:28px}
+}
+</style>
+</head>
+<body data-nav="gear">
+<div id="hdr"></div>
+<main id="main">
+<div class="wrap">
+  <div class="ctop"><h1 class="h1" id="h">Gear</h1><p class="n" id="count" aria-live="polite"></p></div>
+  <nav class="tabs" id="tabs" aria-label="Gear categories"></nav>
+  <div class="shop">
+    <aside class="side" aria-label="Filters"><div id="fside"></div><button class="clr" type="button" id="clr1" hidden style="margin-top:8px">Clear filters</button></aside>
+    <div class="main">
+      <div class="tools">
+        <button class="fbtn" type="button" data-open="filters"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg>Filter<span id="fcount"></span></button>
+        <button class="clr" type="button" id="clr2" hidden>Clear</button>
+        <span class="sp"></span>
+        <div class="sortw"><label class="sr" for="sort">Sort</label><select class="inp" id="sort"></select></div>
+      </div>
+      <div class="qchips" id="qchips" role="group" aria-label="Quick filters"></div>
+      <div class="res" id="res"></div>
+    </div>
+  </div>
+</div>
+</main>
+<div class="sheet fsheet" id="filters" role="dialog" aria-modal="true" aria-label="Filters">
+  <div class="sheet-h"><h2>Filters</h2><button class="ib" type="button" data-close aria-label="Close filters"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="fb" id="fsb"></div>
+  <div class="ff"><button class="btn ghost" type="button" id="clr3" style="flex:none">Clear</button><button class="btn" type="button" data-close id="showb">Show items</button></div>
+</div>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var CATS = [['all', 'All gear', '']].concat(RD.D.gearCats.map(function (c) { return [c[2], c[1], c[0]]; }));
+  var PRICE = [['lt150', 'Under $150'], ['150to300', '$150 to $300'], ['gt300', 'Over $300']], CON = [['wl', 'Wireless'], ['wd', 'Wired']],
+      SORT = [['low', 'Price, low to high'], ['high', 'Price, high to low']];
+  function catOf(slug) { return CATS.filter(function (c) { return c[0] === slug; })[0] || CATS[0]; }
+  var st = { cat: catOf(RD.param('cat') || 'all')[0], brand: RD.param('brand') || '', price: RD.param('price') || '', con: RD.param('con') || '', sort: RD.param('sort') || 'low', q: (RD.param('q') || '').trim() };
+  if (!PRICE.some(function (x) { return x[0] === st.price; })) st.price = '';
+  if (!CON.some(function (x) { return x[0] === st.con; })) st.con = '';
+  if (!SORT.some(function (x) { return x[0] === st.sort; })) st.sort = 'low';
+  function chip(attr, val, label, on) { return '<button class="chip" type="button" ' + attr + '="' + RD.esc(val) + '" aria-pressed="' + on + '">' + RD.esc(label) + '</button>'; }
+  function inCat() { var k = catOf(st.cat)[2]; return (st.q ? RD.search(st.q).gear : RD.gear).filter(function (x) { return !k || x.cat === k; }); }
+  function brands() { var b = []; inCat().forEach(function (x) { if (b.indexOf(x.brand) < 0) b.push(x.brand); }); return b.sort(); }
+  function showCon() { var k = catOf(st.cat)[2]; return k === 'kb' || k === 'mouse' || !k; }
+  function priceOk(x) { return st.price === 'lt150' ? x.price < 150 : st.price === '150to300' ? x.price >= 150 && x.price <= 300 : st.price === 'gt300' ? x.price > 300 : true; }
+  function list() {
+    var l = inCat().filter(function (x) { return (!st.brand || x.brand === st.brand) && priceOk(x) && (!st.con || (st.con === 'wl') === !!x.wl); });
+    return l.sort(function (a, b) { return st.sort === 'high' ? b.price - a.price : a.price - b.price; });
+  }
+  function groups() {
+    return '<div class="fg" role="group" aria-label="Brand"><p class="lg">Brand</p><div class="chips">' + brands().map(function (b) { return chip('data-brand', b, b, st.brand === b); }).join('') + '</div></div>' +
+      '<div class="fg" role="group" aria-label="Price"><p class="lg">Price</p><div class="chips">' + PRICE.map(function (x) { return chip('data-price', x[0], x[1], st.price === x[0]); }).join('') + '</div></div>' +
+      (showCon() ? '<div class="fg" role="group" aria-label="Connection"><p class="lg">Connection</p><div class="chips">' + CON.map(function (x) { return chip('data-con', x[0], x[1], st.con === x[0]); }).join('') + '</div></div>' : '');
+  }
+  function render() {
+    if (brands().indexOf(st.brand) < 0) st.brand = '';
+    if (!showCon()) st.con = '';
+    var c = catOf(st.cat);
+    RD.$('#h').textContent = c[0] === 'all' ? 'Gear' : c[1];
+    document.title = (c[0] === 'all' ? 'Gear' : c[1]) + ' | Radium concept demo';
+    RD.setHere(c[2] || '');
+    RD.$('#tabs').innerHTML = CATS.map(function (x) { return '<a href="gear.html' + (x[0] === 'all' ? '' : '?cat=' + x[0]) + '" data-cat="' + x[0] + '"' + (x[0] === st.cat ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('');
+    RD.$('#fside').innerHTML = groups(); RD.$('#fsb').innerHTML = groups();
+    RD.$('#qchips').innerHTML = (st.q ? '<button class="chip qchip" type="button" data-q aria-label="Remove search: ' + RD.esc(st.q) + '">“' + RD.esc(st.q) + '”' + RD.icon('close') + '</button>' : '') +
+      PRICE.map(function (x) { return chip('data-price', x[0], x[1], st.price === x[0]); }).join('') + (showCon() ? chip('data-con', 'wl', 'Wireless', st.con === 'wl') : '');
+    RD.$('#sort').innerHTML = SORT.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === st.sort ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('');
+    var n = (st.brand ? 1 : 0) + (st.price ? 1 : 0) + (st.con ? 1 : 0), on = !!(n || st.q);
+    ['clr1', 'clr2'].forEach(function (id) { RD.$('#' + id).hidden = !on; });
+    RD.$('#fcount').textContent = n ? ' (' + n + ')' : '';
+    var l = list();
+    RD.$('#count').textContent = l.length + (l.length === 1 ? ' item' : ' items');
+    RD.$('#showb').textContent = l.length ? 'Show ' + l.length + (l.length === 1 ? ' item' : ' items') : 'Nothing matches';
+    RD.$('#res').innerHTML = l.length ? '<div class="grid">' + l.map(function (x) { return RD.tile(x); }).join('') + '</div>'
+      : '<div class="none"><p class="h3">Nothing matches</p><button class="btn ghost inline" type="button" data-clear>Clear filters</button></div>';
+    var u = new URLSearchParams();
+    if (st.cat !== 'all') u.set('cat', st.cat);
+    if (st.brand) u.set('brand', st.brand);
+    if (st.price) u.set('price', st.price);
+    if (st.con) u.set('con', st.con);
+    if (st.sort !== 'low') u.set('sort', st.sort);
+    if (st.q) u.set('q', st.q);
+    history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
+  }
+  document.addEventListener('click', function (e) {
+    var tab = e.target.closest('[data-cat]');
+    if (tab) { e.preventDefault(); st.cat = tab.getAttribute('data-cat'); st.brand = ''; render(); RD.$('[data-cat="' + st.cat + '"]').focus(); return; }
+    var t = e.target.closest('[data-brand],[data-price],[data-con],[data-q],[data-clear],#clr1,#clr2,#clr3');
+    if (!t || !(RD.$('.shop').contains(t) || RD.$('#filters').contains(t))) return;
+    var inSheet = RD.$('#filters').contains(t), f = null;
+    if (t.hasAttribute('data-brand')) { var b = t.getAttribute('data-brand'); st.brand = st.brand === b ? '' : b; f = '[data-brand="' + b + '"]'; }
+    else if (t.hasAttribute('data-price')) { var p = t.getAttribute('data-price'); st.price = st.price === p ? '' : p; f = '[data-price="' + p + '"]'; }
+    else if (t.hasAttribute('data-con')) { var c = t.getAttribute('data-con'); st.con = st.con === c ? '' : c; f = '[data-con="' + c + '"]'; }
+    else if (t.hasAttribute('data-q')) { st.q = ''; }
+    else { st.brand = ''; st.price = ''; st.con = ''; st.q = ''; }
+    var inQ = !!t.closest('.qchips');
+    render();
+    if (f) { var el = RD.$((inSheet ? '#filters ' : inQ ? '#qchips ' : '.side ') + f); if (el) el.focus(); }
+  });
+  RD.$('#sort').addEventListener('change', function (e) { st.sort = e.target.value; render(); });
+  render();
+});
+</script>
+</body>
+</html>

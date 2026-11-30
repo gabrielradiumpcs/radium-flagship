@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>One build, start to finish | Radium concept demo</title>
+<meta name="description" content="Design preview of a Radium PCs website. Not a store.">
+<link rel="icon" type="image/png" href="logo/ra-tile-black-96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.shopify.com"><link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400..700&family=Wix+Madefor+Text:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var m=location.search.match(/[?&]sale=([01])/);if(m)localStorage.setItem('rd-sale',m[1]);if(localStorage.getItem('rd-sale')!=='0')document.documentElement.classList.add('sale')}catch(e){document.documentElement.classList.add('sale')}</script>
+<script src="assets/data.js" defer></script>
+<script src="assets/site.js" defer></script>
+<style>
+.art{max-width:calc(66ch + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
+.crumb{display:flex;align-items:center;min-height:44px;margin-top:12px}
+.ch{margin-top:40px}
+.ch .still{aspect-ratio:16/9}
+.ch .t{display:flex;align-items:baseline;gap:12px;margin-top:14px}
+.ch .t b{font:500 20px/1.2 var(--f)}
+.ch h2{font:500 24px/1.2 var(--d);letter-spacing:-.01em}
+.ch p{margin-top:8px;font-size:18px;line-height:1.55}
+.end{margin-top:56px}
+.end .h3{margin-bottom:16px}
+.end .btn{margin-top:20px}
+@media (min-width:1024px){.art{max-width:calc(820px + 2*var(--gut))}.end .btn{width:240px}}
+</style>
+</head>
+<body data-nav="">
+<div id="hdr"></div>
+<main id="main">
+ <div class="art">
+  <a class="link crumb" href="blog.html">Blog</a>
+  <h1 class="h1" style="margin-top:8px">One build, start to finish</h1>
+  <div class="ch" style="margin-top:28px"><a class="still r11" href="pc.html?id=talos-prime" aria-label="Talos Prime"><img src="https://cdn.shopify.com/s/files/1/0549/6638/6775/files/talos1.png?width=1000" alt="Talos Prime gaming PC, the finished build" fetchpriority="high"></a></div>
+  <div id="chs"></div>
+  <div class="end"><h2 class="h3">The PC from this build</h2><div id="end"></div><a class="btn" href="pc.html?id=talos-prime">Shop this PC</a></div>
+ </div>
+</main>
+<div id="ftr"></div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var C=[['','Parts on the bench','Every part comes out of its box and onto the bench.','gpu-stand.webp','70% 50%','A white graphics card standing on the bench'],
+   ['','Graphics card','The film comes off the card before it goes in.','gpu-hands.webp','40% 50%','Hands peeling the film off a white graphics card'],
+   ['','Motherboard','The board is checked, then fitted into the case.','itx-held.webp','55% 45%','A white mini-ITX motherboard held over the desk'],
+   ['','Cooler','The liquid cooler goes in and the hoses are routed clear of the fans.','aio-box.webp','55% 50%','Hands opening a liquid cooler box on the bench'],
+   ['','Finished','The PC is closed up and lit.','sff-lit.webp','45% 55%','Silver small-form PC lit on the studio table']];
+  RD.$('#chs').innerHTML=C.map(function(c,i){return '<section class="ch" id="c'+i+'"><span class="still r169"><img src="img/'+c[3]+'" alt="'+RD.esc(c[5])+'" loading="lazy" style="object-position:'+c[4]+'"></span><div class="t"><h2>'+c[1]+'</h2></div><p>'+c[2]+'</p></section>'}).join('');
+  RD.$('#end').innerHTML='<div class="grid" style="grid-template-columns:1fr">'+RD.tile(RD.find('talos-prime'))+'</div>';
+});
+</script>
+</body>
+</html>

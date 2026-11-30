@@ -1,0 +1,152 @@
+/* Product pages (PCs and gear), Flagship look. Phone first: a large swipe gallery, then one column with real room.
+   Body text is 16 px or more on the phone; every option is a full-width row, nothing sits crammed side by side at 390. */
+.crumb{display:none}
+.miss{padding:80px var(--gut);display:grid;gap:20px;justify-items:start}
+
+/* gallery: listing photos first; the build video, if the PC has one, is the last tab */
+.gal{position:relative;min-width:0}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#fff;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.sl{flex:none;position:relative;width:100%;aspect-ratio:1/1;scroll-snap-align:start;background:#fff;overflow:hidden}
+.sl img{width:100%;height:100%;object-fit:cover}
+.sl.ctn img{object-fit:contain;padding:8%}
+.playb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;height:56px;padding:0 24px 0 10px;border:0;border-radius:28px;background:#fff;color:var(--ink);font:600 16px/1 var(--f);cursor:pointer;box-shadow:0 1px 3px rgba(28,27,25,.18)}
+.playb i{width:38px;height:38px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.playb svg{width:12px;height:12px;fill:#fff;margin-left:2px}
+.thumbs{display:flex;gap:10px;padding:12px var(--gut) 0;overflow-x:auto;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:none;position:relative;width:60px;height:60px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;cursor:pointer}
+.thumbs button[aria-current="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs .ctn img{object-fit:contain;padding:8%}
+.thumbs .vt::after{content:"";position:absolute;inset:0;background:rgba(28,27,25,.28)}
+.thumbs .vt svg{position:absolute;z-index:1;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -5px;fill:#fff}
+
+/* buy block */
+.buy{padding:28px var(--gut) 0}
+.buy h1{font:500 32px/1.15 var(--d);letter-spacing:-.02em}
+.buy .kind{margin-top:6px;font-size:16px;color:var(--ink2)}
+.pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:16px}
+.pr b{font:600 30px/1.1 var(--d);letter-spacing:-.01em}
+.pr span{font-size:16px;color:var(--ink2)}
+.ap{margin-top:8px;font-size:16px;line-height:1.45}
+.facts{display:grid;gap:12px;margin-top:20px}
+.facts p{display:flex;align-items:flex-start;gap:12px;font-size:16px;line-height:1.45}
+.facts .ic{width:22px;height:22px;margin-top:-1px}
+.add{width:100%;height:56px;margin-top:24px;border-radius:28px;font-size:17px}
+.add .dot{opacity:.6}
+.qbtn{width:100%;margin-top:12px;height:56px;border-radius:28px}
+
+/* sections */
+.blk{margin-top:44px}
+.blk>h2{font:500 22px/1.2 var(--d);letter-spacing:-.012em}
+.blk>.sub{margin-top:6px;font-size:16px;line-height:1.45;color:var(--ink2)}
+.blk>h2 b{font-weight:500;color:var(--ink2)}
+
+/* key specs: one clear block */
+dl.key{margin-top:14px;border-top:1px solid var(--line)}
+dl.key>div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;min-height:58px;padding:16px 0;border-bottom:1px solid var(--line)}
+dl.key dt{flex:none;font-size:16px;color:var(--ink2)}
+dl.key dd{font:500 17px/1.35 var(--d);text-align:right}
+
+/* estimated fps */
+.blk .seg{margin-top:16px}
+.fpsg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.fpsg div{padding:18px 16px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.fpsg b{display:block;font:600 36px/1 var(--d);letter-spacing:-.02em}
+.fpsg span{display:block;margin-top:8px;font-size:16px;line-height:1.3;color:var(--ink2)}
+.fnote{margin-top:14px;font-size:16px;line-height:1.45;color:var(--ink2)}
+
+/* upgrades: one row per choice, opening to full-width option rows */
+.accs{margin-top:12px;border-top:1px solid var(--line)}
+.acc{border-bottom:1px solid var(--line)}
+.acc summary{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 0;cursor:pointer;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc .al{flex:none;font:500 17px/1.3 var(--f)}
+.acc .av{flex:1;min-width:0;font-size:16px;line-height:1.35;color:var(--ink2);text-align:right}
+.acc .av i{font-style:normal;color:var(--ink)}
+.acc summary .ic{width:20px;height:20px;transition:transform .2s}
+.acc[open] summary .ic{transform:rotate(90deg)}
+.ol{display:grid;gap:10px;padding:2px 0 18px}
+.or{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:12px 16px;border:1px solid var(--edge);border-radius:12px;background:#fff;color:var(--ink);font:500 16px/1.35 var(--f);text-align:left;cursor:pointer}
+.or:hover{border-color:var(--ink)}
+.or .rd{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--edge);background:#fff;transition:border-width .12s}
+.or[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.or[aria-pressed="true"] .rd{border:7px solid var(--ink)}
+.or .t1{flex:1;min-width:0}
+.or .t2{flex:none;font-weight:400;color:var(--ink2);white-space:nowrap}
+.or .im{flex:none;width:80px;height:80px;margin:-2px 0 -2px -6px;border-radius:8px;overflow:hidden;background:#dfe6ee}
+.or .im img{width:100%;height:100%;object-fit:cover}
+.or .t1 b{display:block;font:500 17px/1.3 var(--d)}
+.or .t1 span{display:block;margin-top:2px;font-weight:400;color:var(--ink2)}
+.ol.tps{margin-top:16px;padding:0}
+
+/* fan grills */
+.grp{margin-top:22px}
+.grp>p{font-size:16px;color:var(--ink2);margin-bottom:10px}
+.grp>p b{font-weight:500;color:var(--ink)}
+.gd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gd button{aspect-ratio:1/1;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:pointer}
+.gd img{width:100%;height:100%;object-fit:contain;padding:6%}
+.gd button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.grp .ol{padding:0}
+
+/* complete your setup */
+.setup .row{margin-top:16px}
+.setup .gs{display:flex;flex-direction:column;min-width:0}
+.setup .gs .tile{flex:1}
+.setup .gs .btn{height:44px;margin-top:10px;padding:0 16px;font-size:15px;border-radius:22px}
+.setup .gs .btn .ic{width:18px;height:18px}
+
+/* rails on the product page keep 16 px body text on the phone */
+.more .row{grid-auto-columns:172px}
+.more .tile h3{font-size:17px}
+.more .tile .sp,.more .tile .ship,.more .tile .fp,.more .link,.cmp .now{font-size:16px}
+.setup .gs .btn{font-size:16px}
+
+/* in the price, specs, step up or down, answers */
+.blk .list{margin-top:14px}
+.blk .ticks li{font-size:16px;line-height:1.4}
+.blk dl.spec{margin-top:14px}
+.blk dl.spec dt,.blk dl.spec dd{font-size:16px}
+.cmp .tile.me .w{box-shadow:inset 0 0 0 2px var(--ink)}
+.cmp .now{display:inline-block;margin-top:6px;font-size:16px;color:var(--ink2)}
+.acc.big summary{min-height:64px}
+.acc.big .al{font:500 18px/1.3 var(--d)}
+.acc.big p{padding:0 0 20px;font-size:16px;line-height:1.55;color:var(--ink2);max-width:640px}
+.apps{margin-top:8px;font-size:17px;line-height:1.5}
+
+/* sticky buy bar: the live total and one action */
+.dock .di{flex:1;min-width:0}
+.dock .nm{display:block;font-size:16px;line-height:1.3;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock b{display:block;font:600 22px/1.2 var(--d)}
+.dock .l{display:none}
+.dock .btn{flex:none;width:168px;height:52px}
+
+@media (min-width:700px) and (max-width:1023px){
+  .sl{aspect-ratio:4/3}
+}
+@media (min-width:1024px){
+  .crumb{display:flex;align-items:center;gap:8px;padding-top:12px;font-size:15px;color:var(--ink2)}
+  .crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  .pd{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:64px;align-items:start;padding-top:4px}
+  .gal{position:sticky;top:96px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start}
+  .gal .track{border-radius:8px;max-height:calc(100vh - 120px);aspect-ratio:1/1}
+  .sl{height:100%;aspect-ratio:auto}
+  .thumbs{order:-1;flex-direction:column;padding:0;overflow:visible;gap:12px}
+  .thumbs button{width:76px;height:76px}
+  .buy{padding:0}
+  .buy h1{font-size:40px;line-height:1.1}
+  .pr b{font-size:34px}
+  .blk{margin-top:48px}
+  .blk>h2{font-size:24px}
+  .more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px;margin-top:32px}
+  .more .wide{grid-column:1/-1}
+  .setup .row{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:40px}
+  .cmp .row{grid-template-columns:repeat(3,minmax(0,280px))}
+  .dock{padding-left:var(--gut);padding-right:var(--gut);gap:32px}
+  .dock .di{display:flex;align-items:baseline;gap:24px}
+  .dock .nm{font:500 18px/1.2 var(--d);color:var(--ink)}
+  .dock .l{display:block;margin-left:auto;font-size:15px;color:var(--ink2);white-space:nowrap}
+  .dock .btn{width:220px}
+}
