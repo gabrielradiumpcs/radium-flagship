@@ -147,6 +147,8 @@ dl.key dd{font:500 17px/1.35 var(--d);text-align:right}
   .crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
   .pd{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:64px;align-items:start;padding-top:4px}
   .gal{position:sticky;top:96px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start}
+  .gal .thumbs{grid-column:1;grid-row:1}.gal .track{grid-column:2;grid-row:1}
+  .gal:not(:has(.thumbs)){grid-template-columns:minmax(0,1fr)}.gal:not(:has(.thumbs)) .track{grid-column:1}
   .gal .track{border-radius:8px;max-height:calc(100vh - 120px);aspect-ratio:1/1}
   .sl{height:100%;aspect-ratio:auto}
   .thumbs{order:-1;flex-direction:column;padding:0;overflow:visible;gap:12px}
